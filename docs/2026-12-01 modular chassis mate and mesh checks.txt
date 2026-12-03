@@ -1,0 +1,65 @@
+V2 MODULAR CHASSIS
+Mate repair, motion and gear interference checks | 1 December 2026
+
+SolidWorks 2024 SP5, revision 32.5.0. SW-Agent dev build 9c8dfb0, Kit 0.8.0, knowledge package 2.2.0.
+
+Mate repairs
+M3_RangeBox / RangeSlv locked to LoDog. The low dog keeps its original cylindrical face. The range sleeve now uses its existing centre axis. Rotation is locked in L. The mate is suppressed in H, N and Detach.
+M4_FrontDrive / ModeSlv locked to FrontDog. The front dog keeps its original cylindrical face. The mode sleeve now uses its existing centre axis. Rotation is locked in 4WD. The mate is suppressed in 2WD and Detach.
+Both axes point opposite to the missing face directions. Mate alignment was reversed to retain the original physical orientation. All mate suppression settings in both modules matched the pre-edit record after repair.
+
+Motion
+The input was driven with a temporary angle mate on local assembly copies. At 3, 6 and 12 degrees of input, both rear wheels turned at half input speed in Default and both front wheels stayed still. All four wheels turned at half input speed in Demo 4H straight.
+At 12 degrees of input, the low-range output turned 4.14286 degrees in the same direction. In neutral, the output stayed still. The drive tests produced no mate errors.
+All six detachable modules moved 5.000 mm along +Y individually. The other module origins stayed still. SolidWorks reported an existing Belt1 feature warning in M4 in Detach. The pre-edit M4 recovery copy reproduced the same warning. BeltMate1 and the other mates in M4 reported no errors.
+The original open chassis was returned to Default. All 197 component transforms matched their initial values within 1.2e-8 in the native transform array. The final Default assembly reported no warnings or errors.
+
+Gear mesh and clearance
+SolidWorks interference detection used solid volumes, included hidden bodies and excluded coincident contact. Tests sampled the current pose and 6 and 12 degrees of input. Values below are volumes of solid overlap in cubic millimetres at each pose. A zero applies only to that sampled pose.
+The three planet centres lie 26.250 mm from the sun axis in Default, matching the nominal centre distance for the 29/13-tooth external mesh and 55/13-tooth internal mesh at module 1.25.
+The sun/planet and planet/ring pairs had zero reported interference throughout the sampled tests. In both complete-chassis tests, the front and rear final-drive pinion/ring pairs and axle differential side/spider pairs also had zero reported interference at all sampled poses.
+The centre differential front side gear and one spider overlapped at all six full-chassis poses. Both axle final-drive rings also overlapped neighbouring axle spiders. Those rings and spiders are adjacent components in different gear pairs.
+Several dog-clutch pairs had repeated interference around the teeth. Component-pair volumes alone do not identify the feature responsible for every clash.
+
+Full chassis, Default (2H)
+Input rotation magnitude (degrees)               0          6         12
+All interference regions in this assembly         196        195        196
+Gear and clutch component pairs showing overlap
+     78.684      78.684      78.684   M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-1 / M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Ring-1
+     78.684      78.684      78.684   M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-4 / M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Ring-1
+    264.211     264.211     264.211   M3_RangeBox-1/v2_InDog-1 / M3_RangeBox-1/v2_RangeSleeve-1
+    248.483     248.483     248.483   M3_RangeBox-1/v2_RangeHub-1 / M3_RangeBox-1/v2_RangeSleeve-1
+    609.773     609.773     609.773   M4_FrontDrive-1/Dog_m1.25_N20-1 / M4_FrontDrive-1/v2_ModeHub-1
+    395.057     375.305     395.057   M4_FrontDrive-1/Sleeve_m1.25_N20-1 / M4_FrontDrive-1/v2_ModeHub-1
+    304.887     304.887     304.887   M5_CentreDiff-1/v2_CD_Carrier-1 / M5_CentreDiff-1/v2_CD_SideF-2
+      1.599       1.599       1.599   M5_CentreDiff-1/v2_CD_SideF-2 / M5_CentreDiff-1/v2_CD_Spider-2
+     78.684      78.684      78.684   M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-1 / M6_RearAxle-1/v2_RearDiff-1/v2_FD_Ring-1
+     78.684      78.684      78.684   M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-4 / M6_RearAxle-1/v2_RearDiff-1/v2_FD_Ring-1
+
+Full chassis, Demo 4H straight
+Input rotation magnitude (degrees)               0          6         12
+All interference regions in this assembly         184        216        215
+Gear and clutch component pairs showing overlap
+     78.684      78.684      78.684   M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-1 / M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Ring-1
+     78.684      78.684      78.684   M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-4 / M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Ring-1
+    248.483     248.483     248.483   M3_RangeBox-1/v2_RangeHub-1 / M3_RangeBox-1/v2_RangeSleeve-1
+     28.067      28.067      28.067   M4_FrontDrive-1/Dog_m1.25_N20-1 / M4_FrontDrive-1/Sleeve_m1.25_N20-1
+    609.773     609.773     609.773   M4_FrontDrive-1/Dog_m1.25_N20-1 / M4_FrontDrive-1/v2_ModeHub-1
+    304.887     304.887     304.887   M5_CentreDiff-1/v2_CD_Carrier-1 / M5_CentreDiff-1/v2_CD_SideF-2
+      1.599       1.599       1.599   M5_CentreDiff-1/v2_CD_SideF-2 / M5_CentreDiff-1/v2_CD_Spider-2
+     78.684      78.684      78.684   M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-1 / M6_RearAxle-1/v2_RearDiff-1/v2_FD_Ring-1
+     78.684      78.684      78.684   M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-4 / M6_RearAxle-1/v2_RearDiff-1/v2_FD_Ring-1
+
+M3 range box, L
+Input rotation magnitude (degrees)               0          6         12
+All interference regions in this assembly          40         40         40
+Gear and clutch component pairs showing overlap
+    191.404     191.404     191.404   v2_LoDog-1 / v2_RangeSleeve-1
+    248.483     248.483     248.483   v2_RangeHub-1 / v2_RangeSleeve-1
+
+M3 range box, N
+Input rotation magnitude (degrees)               0          6         12
+All interference regions in this assembly          23         23         23
+Gear and clutch component pairs showing overlap
+    248.483     248.483     248.483   v2_RangeHub-1 / v2_RangeSleeve-1
+
