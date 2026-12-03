@@ -69,3 +69,11 @@ Each driver was turned 15° with a temporary angle mate, and every gear, shaft a
 3. **Lock dog key angle:** the 77.06° above is inherited from v1. It is not changed.
 4. **M1 in Detach:** the solver nudges M1 0.92 mm up when switching into Detach. It is free in Y there.
 5. **Motion study:** the copied "Drivetrain demo 4H" study in the modular top points at pre-modular components and needs rebuilding.
+
+## Hand-drag changes (2026-12-02)
+Mouse drags of the drivetrain from the input end (InDog, range sleeve) moved nothing, although the solver turned the whole train. Tested with real mouse drags on the top assembly, Default:
+- **Indexed angle mates on the sleeves stopped drags.** In M3 `H`, "Range sleeve keyed to hub tooth spaces" and "High dog tooth engagement" are now suppressed. The existing lock-rotation concentrics "RangeSlv locked on RangeHub" and "RangeSlv locked to InDog" carry the rotation instead. In M4 `2WD`/`4WD`, "Mode sleeve keyed to hub tooth spaces" is replaced by "ModeSlv locked on ModeHub". The concentrics hold the indexed tooth phase they were switched on at: sleeve to hub 31.765°, sleeve to InDog 158.824°, mode sleeve to hub 9.0°.
+- **The planetary gear mates stopped drags from the input end.** In M3 `H`, "Epicyclic: sun drives carrier" and "Sun meshes Pl copy 1–3" are suppressed. In H the carrier and planets therefore do not turn with the sun; they turn correctly in `L`, where those mates are still active.
+- **Kept as before:** "Front dog tooth engagement" in M4 `4WD`. The front dog spins free in 2WD, so a lock-rotation concentric would lock whatever phase it had drifted to. All `N`, `L` and `Detach` mates are unchanged.
+- **Check after saving:** 0 mate errors and an empty What's Wrong in all four top configurations, planets on their pins (26.25 mm), every module rigid in Detach.
+- **Still open:** making the planets turn in H without blocking the drag.

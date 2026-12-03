@@ -1,0 +1,95 @@
+V2 modular chassis mate and motion checks, 2 December 2026
+
+Assembly tested: v2 Chassis Modular.SLDASM, SolidWorks 2024 SP5.
+Local changes: M1_FrontAxle, M3_RangeBox, M4_FrontDrive, M5_CentreDiff, M6_RearAxle and the top-level assembly.
+
+M3 range clutch. An angular mate on each engaged dog indexes the sleeve teeth to the gaps. The sleeve remains keyed to its hub through H, N, L and Detach. The three planets were re-indexed. Native gear-pair interference was zero in all four standalone configurations.
+M4 front drive. The sleeve and front dog use indexed tooth positions. The belt feature and chain coupling are active in 2WD and 4WD. Both are suppressed in Detach. The chain part remains present. The front dog engages in 4WD.
+M5 centre differential. The spider phases were adjusted in all four configurations. Both attached chassis configurations needed their flexible component positions refreshed. The front and rear axle ring/pinion phases were corrected in Detach.
+4H steerable is a new top-level configuration with H, 4WD, the centre differential locked and the steering linkage free.
+
+Native SolidWorks interference detection, with coincident faces excluded and hidden bodies included. The report below covers pairs of gear, clutch and related carrier or sprocket components. Volumes are totals per component pair in cubic millimetres. The tests sample finite angles.
+
+Named configurations after installation:
+  Default: 7 overlapping pairs, front-frame rebuild error via M1_FrontAxle.
+  Demo 4H straight: 7 overlapping pairs, front-frame rebuild error via M1_FrontAxle.
+  Detach: 7 overlapping pairs, front-frame rebuild error via M1_FrontAxle.
+  4H steerable: 7 overlapping pairs, front-frame rebuild error via M1_FrontAxle.
+
+Remaining intersections at saved poses:
+   609.77332  M4_FrontDrive-1/Dog_m1.25_N20-1 / M4_FrontDrive-1/v2_ModeHub-1
+   304.88666  M5_CentreDiff-1/v2_CD_Carrier-1 / M5_CentreDiff-1/v2_CD_SideF-2
+    78.68425  M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-1 / M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Ring-1
+    78.68425  M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-4 / M6_RearAxle-1/v2_RearDiff-1/v2_FD_Ring-1
+    78.68425  M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-1 / M6_RearAxle-1/v2_RearDiff-1/v2_FD_Ring-1
+    78.68425  M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-4 / M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Ring-1
+    63.78230  M4_FrontDrive-1/v2_ModeHub-1 / M4_FrontDrive-1/v2_Sprocket_Drive-1
+
+The dog and mode hub overlap across a 5 mm thick dog. The tube has a 15.00 mm outside diameter and the bore measures 8.35 mm. The centre carrier and front side gear have the same diameter conflict over 2.5 mm. At each axle the back of each spider intersects the final-drive ring. Altering tooth phase cannot clear these cylindrical or back-face intersections.
+
+Final chassis cross-product of range, front drive and centre differential:
+  H / 2WD / Open    7 overlapping gear-related component pairs
+  H / 2WD / Locked    7 overlapping gear-related component pairs
+  H / 4WD / Open    7 overlapping gear-related component pairs
+  H / 4WD / Locked    7 overlapping gear-related component pairs
+  N / 2WD / Open    7 overlapping gear-related component pairs
+  N / 2WD / Locked    7 overlapping gear-related component pairs
+  N / 4WD / Open    7 overlapping gear-related component pairs
+  N / 4WD / Locked    7 overlapping gear-related component pairs
+  L / 2WD / Open    7 overlapping gear-related component pairs
+  L / 2WD / Locked    7 overlapping gear-related component pairs
+  L / 4WD / Open    7 overlapping gear-related component pairs
+  L / 4WD / Locked    7 overlapping gear-related component pairs
+
+Back-drive with steering, final front-chain mate:
+  Rear pinion 3 deg, input 3.0 deg, wheels FL 1.3323, FR 1.6909, RL 1.5, RR 1.5 deg. 7 overlapping gear-related pairs.
+  Rear pinion 12 deg, input 12.0 deg, wheels FL 5.3767, FR 6.7934, RL 6.0, RR 6.0 deg. 7 overlapping gear-related pairs.
+  Left steering arm moved from 37.863 to 31.863 deg and the right followed from 33.779 to 29.026 deg.
+
+Separate temporary angle mate on each tested rotating component in 4H steerable. The input and all four wheel transforms had to change. These are solver tests.
+  PASS  M5_CentreDiff-1/v2_CD_SideF-2
+  PASS  M5_CentreDiff-1/v2_CD_Side-1
+  PASS  M5_CentreDiff-1/v2_CD_Spider-1
+  PASS  M5_CentreDiff-1/v2_CD_Spider-2
+  PASS  M5_CentreDiff-1/v2_LockCollar-1
+  PASS  M3_RangeBox-1/Gear_m1.25_N13-2
+  PASS  M3_RangeBox-1/Gear_m1.25_N13-1
+  PASS  M3_RangeBox-1/Gear_m1.25_N13-3
+  PASS  M3_RangeBox-1/Gear_m1.25_N29-1
+  PASS  M3_RangeBox-1/v2_RangeSleeve-1
+  PASS  M6_RearAxle-1/v2_RearDiff-1/v2_FD_Pinion-1
+  PASS  M6_RearAxle-1/v2_RearDiff-1/v2_FD_Ring-1
+  PASS  M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-1
+  PASS  M6_RearAxle-1/v2_RearDiff-1/v2_AX_Side-3
+  PASS  M6_RearAxle-1/v2_RearDiff-1/v2_AX_Spider-4
+  PASS  M6_RearAxle-1/v2_RearDiff-1/v2_AX_Side-2
+  PASS  M4_FrontDrive-1/v2_Sprocket_Drive-1
+  PASS  M4_FrontDrive-1/Sleeve_m1.25_N20-1
+  PASS  M4_FrontDrive-1/v2_Sprocket_Front-3
+  PASS  M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Pinion-1
+  PASS  M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Side-2
+  PASS  M1_FrontAxle-2/v2_FrontDiff-1/v2_FD_Ring-1
+  PASS  M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-1
+  PASS  M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Side-1
+  PASS  M1_FrontAxle-2/v2_FrontDiff-1/v2_AX_Spider-4
+  PASS  M5_CentreDiff-1/v2_CD_Carrier-1
+  PASS  M5_CentreDiff-1/v2_LockDog-1
+  PASS  M5_CentreDiff-1/v2_LockHub-1
+  PASS  M4_FrontDrive-1/Dog_m1.25_N20-1
+  PASS  M4_FrontDrive-1/v2_ModeHub-1
+  PASS  M3_RangeBox-1/v2_RangeHub-1
+  FIXED RING  M3_RangeBox-1/Ring_m1.25_N55-1
+  PASS  M3_RangeBox-1/v2_InDog-1
+  PASS  M3_RangeBox-1/v2_LoDog-1
+
+Interactive SolidWorks test, Rotate Component > Free Drag > Standard Drag. Turning the range sleeve 22.269 deg in high-range 4WD turned both rear wheels 11.135 deg and the steered front wheels 8.855 and 12.146 deg. The separate multi-driver tests above use temporary dimensional mates.
+
+Independent vertical drags in Detach. Each module was returned to its initial position after the test.
+  M5_CentreDiff-1: +5.000 mm, maximum movement of another module 0.000 mm
+  M3_RangeBox-1: +5.000 mm, maximum movement of another module 0.000 mm
+  M1_FrontAxle-2: +5.000 mm, maximum movement of another module 0.000 mm
+  M4_FrontDrive-1: +5.000 mm, maximum movement of another module 0.000 mm
+  M2_Motor-1: +5.000 mm, maximum movement of another module 0.000 mm
+  M6_RearAxle-1: +5.000 mm, maximum movement of another module 0.000 mm
+
+Open rebuild issue. The embedded M1 module frame reports failed Fillet13 and Fillet18. These propagate to the chassis through M1 Structure.
