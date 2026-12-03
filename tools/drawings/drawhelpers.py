@@ -869,7 +869,7 @@ def part_sheet2(name, part, title, partno, data_rows=None, notes=None, material=
     title_block(drw, title, partno, material=material or "SEE NOTES")
     for v, lab in ((front, "FRONT"), (top_, "TOP"), (right, "RIGHT")): label_view(drw, v, lab)
     label_view(drw, iso, "ISOMETRIC")
-    if notes: free_note(drw, wrap(notes, 50), [(296, ty), (296, 150), (12, 60), (12, 50)])
+    if notes: free_note(drw, wrap(notes, 50), [(290, ty), (290, 150), (12, 60), (12, 50)])
     drw.ForceRebuild3(False)
     log["fin"] = finish(drw, name)["coll"]
     return log
@@ -983,19 +983,21 @@ def part_sheet3(name, part, title, partno, data_rows=None, notes=None, material=
     oi = outline(iso); k = min(100 / max(oi[2]-oi[0], 1), 70 / max(oi[3]-oi[1], 1), 1.0)
     if k < 1: iso.ScaleDecimal = s * k; drw.EditRebuild3
     place(iso, 352, 243); drw.EditRebuild3
-    imp = (not gear) and origin_on_part(part); log["import"] = imp
+    imp = (not gear) and origin_on_part2(part); log["import"] = imp
     if imp:
         try: anns = drw.InsertModelAnnotations3(0, 32768, True, False, False, False); log["imported"] = len(anns or [])
         except Exception as e: log["imported"] = "ERR " + str(e)[:80]
         clean_dims(drw, gear=False)
     vlist = [v for v in (front, top_, right) if v is not None]
     face = max(vlist, key=lambda v: len(full_circles(v)))
-    log["holes"] = hole_callouts(drw, face)
+    log["holes"] = hole_callouts2(drw, face)
     existing = []
     for v_, dd in all_dims(drw):
         try: existing.append(dval(dd))
         except Exception: pass
     log["overall"] = overall_dims(drw, front, existing) + (overall_dims(drw, right, existing, vert=False) if right else overall_dims(drw, top_, existing, horiz=False))
+    for v in (top_, right):
+        if v is not None: log["overall"] += edge_on_length(drw, v, existing)
     for v in vlist:
         jw = joint_width_dims(drw, v)
         if jw: log["joint"] = jw; break
@@ -1003,8 +1005,8 @@ def part_sheet3(name, part, title, partno, data_rows=None, notes=None, material=
     log["pruned"] = prune_dims(drw)
     ty = 200
     if data_rows:
-        t = data_table(drw, 296, 200, data_rows, (50, 62)); ty = 200 - tbl_size(t)[1] - 4
-    title_block(drw, title, partno, material=material or "SEE NOTES")
+        t = data_table(drw, 290, 200, data_rows, (48, 64)); ty = 200 - tbl_size(t)[1] - 4
+    title_block(drw, title, partno, material=material or "PETG")
     for v, lab in ((front, "FRONT"), (top_, "TOP"), (right, "RIGHT")):
         if v is not None: label_view(drw, v, lab)
     label_view(drw, iso, "ISOMETRIC")
@@ -1023,3 +1025,49 @@ def dedupe_balloons(drw):
     drw.ClearSelection2(True)
     for v, n in kill: drw.Extension.SelectByID2(n.GetName + "@" + v.GetName2, "NOTE", 0, 0, 0, True, 0, nul, 0)
     drw.EditDelete(); drw.ClearSelection2(True); return len(kill)
+
+def origin_on_part2(part_path):
+    d = app.GetOpenDocumentByName(part_path)
+    if d is None: return False
+    try:
+        bs = list(d.GetBodies2(0, True) or [])
+        if not bs: return False
+        bb = [list(b.GetBodyBox) for b in bs]
+        lo = [min(x[i] for x in bb) * 1000 for i in range(3)]; hi = [max(x[i + 3] for x in bb) * 1000 for i in range(3)]
+        return all(lo[i] - 3 <= 0 <= hi[i] + 3 for i in range(3))
+    except Exception: return False
+def hole_callouts2(drw, v, max_groups=5):
+    f = lambda p: model_to_sheet(v, [x * 1000 for x in p])
+    groups = {}
+    for e, r in full_circles(v):
+        cp = list(e.GetCurve.CircleParams); c = f(cp[0:3])
+        k = round(r * 2, 2); g = groups.setdefault(k, {"e": e, "centres": []})
+        if all(math.dist(c, c2) > 0.3 for c2 in g["centres"]): g["centres"].append(c)
+    made = []; o = outline(v)
+    for i, (dia, g) in enumerate(sorted(groups.items(), key=lambda kv: -kv[0])[:max_groups]):
+        d = dim_ents(drw, v, [g["e"]], o[2] + 8 + 4 * i, o[3] - 6 - 8 * i)
+        if d is None: continue
+        n = len(g["centres"])
+        try: d.SetText(1, ("%dX <MOD-DIAM>" % n) if n > 1 else "<MOD-DIAM>")
+        except Exception: pass
+        made.append((dia, n))
+    return made
+def edge_on_length(drw, v, existing):
+    """distance between the two extreme end circles seen edge-on (face width / length of round parts)"""
+    f = lambda p: model_to_sheet(v, [x * 1000 for x in p])
+    cs = []
+    for e in list(v.GetVisibleEntities2(nul, 1) or []):
+        cu = e.GetCurve
+        if cu is None or not cu.IsCircle: continue
+        cp = list(cu.CircleParams); c = f(cp[0:3]); ax = cp[3:6]
+        cs.append((e, c))
+    if len(cs) < 2: return []
+    o = outline(v); horiz = (o[2] - o[0]) > (o[3] - o[1])
+    key = (lambda t: t[1][0]) if horiz else (lambda t: t[1][1])
+    a, b = min(cs, key=key), max(cs, key=key)
+    if abs(key(b) - key(a)) < 1: return []
+    d = dim_ents(drw, v, [a[0], b[0]], ((o[0] + o[2]) / 2, o[1] - 8)[0] if horiz else o[2] + 10, (o[1] - 8) if horiz else (o[1] + o[3]) / 2)
+    if d is None: return []
+    val = dval(d)
+    if any(abs(val - x) < 0.02 for x in existing): del_dims(drw, [(v, d)]); return []
+    existing.append(val); return [val]
