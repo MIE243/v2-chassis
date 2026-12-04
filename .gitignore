@@ -1,3 +1,6 @@
 # SolidWorks lock files for open documents
 ~$*
 __pycache__/
+
+# Local note on the drawing package, not shared
+DRAWINGS.md
