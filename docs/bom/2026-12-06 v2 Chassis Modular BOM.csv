@@ -1,0 +1,96 @@
+﻿ID,Module,Item / description,Qty,Part file,Configuration,Drawing,Material,Mass each (g),Source / fabrication,Unit cost (CAD),Line cost (CAD)
+M0-01,M0_Chassis,Chassis frame M0 (anchor),1,Full Chassis Structure.SLDPRT,Default,D-39,PETG,471.2,3D printed (FDM PETG),9.27,9.27
+M0-02,M0_Chassis,"Heat-set insert, M5 × 0.8, brass (McMaster 94459A775)",12,94459A775_Heat-Set Inserts for Plastic.SLDPRT,94459A775,,Brass,,Purchased (McMaster-Carr),0.28,3.36
+ST-01,M0_Stand,Display and test stand,1,Car Stand.SLDPRT,Default,D-47,PETG,478.4,3D printed (FDM PETG),9.42,9.42
+M1-01,M1_FrontAxle,"Axle diff pinion, straight bevel",1,v2_FD_Pinion.SLDPRT,Default,D-23,PETG,9.5,3D printed (FDM PETG),0.19,0.19
+M1-02,M1_FrontAxle,"Axle diff ring gear, straight bevel",1,v2_FD_Ring.SLDPRT,Default,D-24,PETG,40.6,3D printed (FDM PETG),0.80,0.80
+M1-03,M1_FrontAxle,"Axle diff side gear, straight bevel",2,v2_AX_Side.SLDPRT,Default,D-25,PETG,4.0,3D printed (FDM PETG),0.08,0.16
+M1-04,M1_FrontAxle,"Axle diff spider gear, straight bevel",2,v2_AX_Spider.SLDPRT,Default,D-26,PETG,1.7,3D printed (FDM PETG),0.03,0.07
+M1-05,M1_FrontAxle,Axle diff cross pin,1,Front and Rear Differential Pins.SLDPRT,Default,D-27,PETG,3.0,3D printed (FDM PETG),0.06,0.06
+M1-06,M1_FrontAxle,"Front driveshaft, J5 slot",1,v2_FrontDiff_Axle.SLDPRT,Default,D-28,PETG,4.5,3D printed (FDM PETG),0.09,0.09
+M1-07,M1_FrontAxle,"Front half-shaft with U-joint, left",1,v2_FrontLeft_Axle.SLDPRT,Default,D-30,PETG,6.4,3D printed (FDM PETG),0.13,0.13
+M1-08,M1_FrontAxle,"Front half-shaft with U-joint, right",1,v2_FrontRight_Axle.SLDPRT,Default,D-30 (mirror),PETG,2.8,3D printed (FDM PETG),0.06,0.06
+M1-09,M1_FrontAxle,"Steering arm, left",1,v2_Left_Steering_Arm.SLDPRT,Default,D-31,PETG,18.8,3D printed (FDM PETG),0.37,0.37
+M1-10,M1_FrontAxle,"Steering arm, right",1,v2_Right_Steering_Arm.SLDPRT,Default,D-31 (mirror),PETG,18.8,3D printed (FDM PETG),0.37,0.37
+M1-11,M1_FrontAxle,"Steering knuckle holder, left",1,v2_Left_Arm_Holder.SLDPRT,Default,D-32,PETG,15.8,3D printed (FDM PETG),0.31,0.31
+M1-12,M1_FrontAxle,"Steering knuckle holder, right",1,v2_Right_Arm_Holder.SLDPRT,Default,D-32 (mirror),PETG,15.9,3D printed (FDM PETG),0.31,0.31
+M1-13,M1_FrontAxle,Steering king pin,2,v2_Steering_Pin.SLDPRT,Default,D-33,PETG,1.2,3D printed (FDM PETG),0.02,0.05
+M1-14,M1_FrontAxle,Steering tie rod,1,v2_Steering_TieArm.SLDPRT,Default,D-34,PETG,10.9,3D printed (FDM PETG),0.22,0.22
+M1-15,M1_FrontAxle,Tie-rod end joint,2,Steering Ackermann Joint.SLDPRT,Default,D-35,PETG,1.1,3D printed (FDM PETG),0.02,0.04
+M1-16,M1_FrontAxle,"Front wheel, left",1,v2_FrontLeft_Wheel.SLDPRT,Default,D-36,PETG,60.0,3D printed (FDM PETG),1.18,1.18
+M1-17,M1_FrontAxle,"Front wheel, right",1,v2_FrontRight_Wheel.SLDPRT,Default,D-36 (mirror),PETG,60.0,3D printed (FDM PETG),1.18,1.18
+M1-18,M1_FrontAxle,"Tyre, TPU",2,Wheel Cover.SLDPRT,Default,D-38,TPU 95A,64.4,3D printed (FDM TPU 95A),1.86,3.73
+M1-19,M1_FrontAxle,"Module frame M1, front axle",1,M1 Module Frame.SLDPRT,Default,D-40,PETG,85.8,3D printed (FDM PETG),1.69,1.69
+M1-20,M1_FrontAxle,"Bearing housing, 8 mm shaft",3,8mm Ball Bearing Housing.SLDPRT,Default,D-45,PETG,8.3,3D printed (FDM PETG),0.16,0.49
+M1-21,M1_FrontAxle,"Acrylic cover M1, front axle",1,M1 Acrylic Cover.SLDPRT,Default,D-48,Acrylic (Medium-high impact),15.7,"Laser cut, 1/16 in clear acrylic, bent (D-48 nest)",2.00,2.00
+M1-22,M1_FrontAxle,"608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS)",3,5972K91_Steel Ball Bearing.SLDPRT,5972K91,,Steel,,Purchased (McMaster-Carr / generic),1.20,3.60
+M1-23,M1_FrontAxle,Nylon unthreaded spacer for M5 (McMaster 93657A263),4,93657A263_Nylon Unthreaded Spacer.SLDPRT,93657A263,,Nylon,,Purchased (McMaster-Carr),0.48,1.92
+M1-24,M1_FrontAxle,"Heat-set insert, M5 × 0.8, brass (McMaster 94459A775)",7,94459A775_Heat-Set Inserts for Plastic.SLDPRT,94459A775,,Brass,,Purchased (McMaster-Carr),0.28,1.96
+M1-25,M1_FrontAxle,"Prevailing-torque (nylon-insert) hex nut M3, steel",1,Prevailing Torque Hex Nut AM.SLDPRT,AM-M3-S,,Steel,,Purchased (Hardware store / McMaster-Carr),0.30,0.30
+M1-26,M1_FrontAxle,"SHCS M3 × 0.5 × 25, steel (ASME B18.3.1M)",1,Socket Head Cap Screw AM.SLDPRT,B18.3.1M - 3 x 0.5 x 25 Hex SHCS -- 18SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.30,0.30
+M1-27,M1_FrontAxle,"SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M)",5,Socket Head Cap Screw AM.SLDPRT,B18.3.1M - 5 x 0.8 x 12 Hex SHCS -- 12SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.18,0.90
+M1-28,M1_FrontAxle,"SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M)",4,Socket Head Cap Screw AM M5x0.8x65.SLDPRT,B18.3.1M - 5 x 0.8 x 65 Hex SHCS -- 22SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.48,1.92
+M2-01,M2_Motor,"Pololu 25D metal gearmotor, 75:1, 12 V",1,25d-metal-gearmotor-75-99.SLDPRT,Default,,Purchased,,Purchased (Pololu),50.00,50.00
+M3-01,M3_RangeBox,"Sun gear, 29T m1.25",1,Gear_m1.25_N29.SLDPRT,Default,D-01,PETG,11.9,3D printed (FDM PETG),0.23,0.23
+M3-02,M3_RangeBox,"Planet gear, 13T m1.25",3,Gear_m1.25_N13.SLDPRT,Default,D-02,PETG,2.0,3D printed (FDM PETG),0.04,0.12
+M3-03,M3_RangeBox,"Ring gear, internal 55T m1.25",1,Ring_m1.25_N55.SLDPRT,Default,D-03,PETG,32.8,3D printed (FDM PETG),0.65,0.65
+M3-04,M3_RangeBox,Input dog (H range),1,v2_InDog.SLDPRT,Default,D-05,PETG,6.4,3D printed (FDM PETG),0.13,0.13
+M3-05,M3_RangeBox,Low-range dog on carrier,1,v2_LoDog.SLDPRT,Default,D-06,PETG,43.9,3D printed (FDM PETG),0.86,0.86
+M3-06,M3_RangeBox,"Range hub and mainshaft stub, 17T dog",1,v2_RangeHub.SLDPRT,Default,D-07,PETG,8.8,3D printed (FDM PETG),0.17,0.17
+M3-07,M3_RangeBox,"Range shift sleeve, internal 17T",1,v2_RangeSleeve.SLDPRT,Default,D-08,PETG,88.1,3D printed (FDM PETG),1.73,1.73
+M3-08,M3_RangeBox,"Module frame M3, range box",1,M3 Structure.SLDPRT,Default,D-41,PETG,44.7,3D printed (FDM PETG),0.88,0.88
+M3-09,M3_RangeBox,"Bearing housing, 8 mm shaft",1,8mm Ball Bearing Housing.SLDPRT,Default,D-45,PETG,8.3,3D printed (FDM PETG),0.16,0.16
+M3-10,M3_RangeBox,"608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS)",1,5972K91_Steel Ball Bearing.SLDPRT,5972K91,,Steel,,Purchased (McMaster-Carr / generic),1.20,1.20
+M3-11,M3_RangeBox,"Heat-set insert, M5 × 0.8, brass (McMaster 94459A775)",2,94459A775_Heat-Set Inserts for Plastic.SLDPRT,94459A775,,Brass,,Purchased (McMaster-Carr),0.28,0.56
+M3-12,M3_RangeBox,"SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M)",4,Socket Head Cap Screw AM.SLDPRT,B18.3.1M - 5 x 0.8 x 12 Hex SHCS -- 12SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.18,0.72
+M4-01,M4_FrontDrive,"Mode hub, 20T dog on 14 mm tube (J3 slots)",1,v2_ModeHub.SLDPRT,Default,D-09,PETG,7.2,3D printed (FDM PETG),0.14,0.14
+M4-02,M4_FrontDrive,"Front dog on drive sprocket, 20T",1,Dog_m1.25_N20.SLDPRT,Default,D-10,PETG,1.7,3D printed (FDM PETG),0.03,0.03
+M4-03,M4_FrontDrive,"Mode shift sleeve (2WD/4WD), internal 20T",1,Sleeve_m1.25_N20.SLDPRT,Default,D-11,PETG,33.3,3D printed (FDM PETG),0.66,0.66
+M4-04,M4_FrontDrive,"Drive sprocket, #25 chain",1,v2_Sprocket_Drive.SLDPRT,25-0.25P1ST20T20SN3.0H2.0L0.5000N,D-12,PETG,3.8,3D printed (FDM PETG),0.07,0.07
+M4-05,M4_FrontDrive,"Front output sprocket, #25 chain (J5)",1,v2_Sprocket_Front.SLDPRT,25-0.25P1ST20T20SN3.0H2.0L0.3125N,D-13,PETG,12.8,3D printed (FDM PETG),0.25,0.25
+M4-06,M4_FrontDrive,"Mainshaft, 8 mm (J1, J2 slots)",1,v2_M2M4_Shaft.SLDPRT,Default,D-14,PETG,2.5,3D printed (FDM PETG),0.05,0.05
+M4-07,M4_FrontDrive,"Module frame M4, front drive",1,M4 Structure.SLDPRT,Default,D-42,PETG,81.3,3D printed (FDM PETG),1.60,1.60
+M4-08,M4_FrontDrive,"Bearing housing, 8 mm shaft",3,8mm Ball Bearing Housing.SLDPRT,Default,D-45,PETG,8.3,3D printed (FDM PETG),0.16,0.49
+M4-09,M4_FrontDrive,"Acrylic cover M4, front drive",1,M4 Acrylic Cover.SLDPRT,Default,D-48,Acrylic (Medium-high impact),10.5,"Laser cut, 1/16 in clear acrylic, bent (D-48 nest)",2.00,2.00
+M4-10,M4_FrontDrive,"608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS)",3,5972K91_Steel Ball Bearing.SLDPRT,5972K91,,Steel,,Purchased (McMaster-Carr / generic),1.20,3.60
+M4-11,M4_FrontDrive,"ANSI #25 roller chain, roller link (McMaster 6261K106)",20,6261K106_Adding Link for ANSI Number 25 Single Strand Roller Chain.SLDPRT,6261K106,,Steel,,Purchased (McMaster-Carr),0.15,3.00
+M4-12,M4_FrontDrive,"ANSI #25 roller chain, pin link (McMaster 6261K108)",20,6261K108_Connecting Link for ANSI Number 25 Single Strand Roller Chain.SLDPRT,6261K108,,Steel,,Purchased (McMaster-Carr),0.15,3.00
+M4-13,M4_FrontDrive,Nylon unthreaded spacer for M5 (McMaster 93657A263),2,93657A263_Nylon Unthreaded Spacer.SLDPRT,93657A263,,Nylon,,Purchased (McMaster-Carr),0.48,0.96
+M4-14,M4_FrontDrive,"Heat-set insert, M5 × 0.8, brass (McMaster 94459A775)",6,94459A775_Heat-Set Inserts for Plastic.SLDPRT,94459A775,,Brass,,Purchased (McMaster-Carr),0.28,1.68
+M4-15,M4_FrontDrive,"SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M)",6,Socket Head Cap Screw AM.SLDPRT,B18.3.1M - 5 x 0.8 x 12 Hex SHCS -- 12SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.18,1.08
+M4-16,M4_FrontDrive,"SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M)",2,Socket Head Cap Screw AM M5x0.8x65.SLDPRT,B18.3.1M - 5 x 0.8 x 65 Hex SHCS -- 22SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.48,0.96
+M5-01,M5_CentreDiff,"Centre diff side gear, rear output",1,v2_CD_Side.SLDPRT,Default,D-15,PETG,12.6,3D printed (FDM PETG),0.25,0.25
+M5-02,M5_CentreDiff,"Centre diff side gear, front output (J3 lugs)",1,v2_CD_SideF.SLDPRT,Default,D-16,PETG,15.5,3D printed (FDM PETG),0.30,0.30
+M5-03,M5_CentreDiff,Centre diff spider gear,2,v2_CD_Spider.SLDPRT,Default,D-17,PETG,5.6,3D printed (FDM PETG),0.11,0.22
+M5-04,M5_CentreDiff,Centre diff carrier (J2 tongue),1,v2_CD_Carrier.SLDPRT,Default,D-18,PETG,24.5,3D printed (FDM PETG),0.48,0.48
+M5-05,M5_CentreDiff,Centre diff lock dog,1,v2_LockDog.SLDPRT,Default,D-19,PETG,2.3,3D printed (FDM PETG),0.05,0.05
+M5-06,M5_CentreDiff,"Lock hub, rear output (J4 slot)",1,v2_LockHub.SLDPRT,Default,D-20,PETG,7.7,3D printed (FDM PETG),0.15,0.15
+M5-07,M5_CentreDiff,"Sleeve gear, involute flank",1,v2_LockCollar.SLDPRT,Default,D-21,PETG,33.3,3D printed (FDM PETG),0.66,0.66
+M5-08,M5_CentreDiff,Centre diff cross pin,2,Center Diff Attachment Pin.SLDPRT,Default,D-22,PETG,1.8,3D printed (FDM PETG),0.04,0.07
+M5-09,M5_CentreDiff,"Module frame M5, centre diff",1,M5 Structure.SLDPRT,Default,D-43,PETG,49.0,3D printed (FDM PETG),0.96,0.96
+M5-10,M5_CentreDiff,"Bearing housing, 8 mm shaft",1,8mm Ball Bearing Housing.SLDPRT,Default,D-45,PETG,8.3,3D printed (FDM PETG),0.16,0.16
+M5-11,M5_CentreDiff,"Bearing housing, 15 mm",1,15mm Ball Bearing Housing.SLDPRT,Default,D-46,PETG,14.3,3D printed (FDM PETG),0.28,0.28
+M5-12,M5_CentreDiff,"Acrylic cover M5, centre diff",1,M5 Acrylic Cover.SLDPRT,Default,D-48,Acrylic (Medium-high impact),15.3,"Laser cut, 1/16 in clear acrylic, bent (D-48 nest)",2.00,2.00
+M5-13,M5_CentreDiff,"6202 ball bearing, 15 × 35 × 11 (McMaster 5972K314)",1,5972K314_Steel Ball Bearing.SLDPRT,5972K314,,Steel,,Purchased (McMaster-Carr / generic),5.00,5.00
+M5-14,M5_CentreDiff,"608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS)",1,5972K91_Steel Ball Bearing.SLDPRT,5972K91,,Steel,,Purchased (McMaster-Carr / generic),1.20,1.20
+M5-15,M5_CentreDiff,Nylon unthreaded spacer for M5 (McMaster 93657A263),4,93657A263_Nylon Unthreaded Spacer.SLDPRT,93657A263,,Nylon,,Purchased (McMaster-Carr),0.48,1.92
+M5-16,M5_CentreDiff,"Heat-set insert, M5 × 0.8, brass (McMaster 94459A775)",4,94459A775_Heat-Set Inserts for Plastic.SLDPRT,94459A775,,Brass,,Purchased (McMaster-Carr),0.28,1.12
+M5-17,M5_CentreDiff,"SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M)",2,Socket Head Cap Screw AM.SLDPRT,B18.3.1M - 5 x 0.8 x 12 Hex SHCS -- 12SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.18,0.36
+M5-18,M5_CentreDiff,"SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M)",4,Socket Head Cap Screw AM M5x0.8x65.SLDPRT,B18.3.1M - 5 x 0.8 x 65 Hex SHCS -- 22SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.48,1.92
+M6-01,M6_RearAxle,"Axle diff pinion, straight bevel",1,v2_FD_Pinion.SLDPRT,Default,D-23,PETG,9.5,3D printed (FDM PETG),0.19,0.19
+M6-02,M6_RearAxle,"Axle diff ring gear, straight bevel",1,v2_FD_Ring.SLDPRT,Rear,D-24,PETG,40.6,3D printed (FDM PETG),0.80,0.80
+M6-03,M6_RearAxle,"Axle diff side gear, straight bevel",2,v2_AX_Side.SLDPRT,Default,D-25,PETG,4.0,3D printed (FDM PETG),0.08,0.16
+M6-04,M6_RearAxle,"Axle diff spider gear, straight bevel",2,v2_AX_Spider.SLDPRT,Default,D-26,PETG,1.7,3D printed (FDM PETG),0.03,0.07
+M6-05,M6_RearAxle,Axle diff cross pin,1,Front and Rear Differential Pins.SLDPRT,Default,D-27,PETG,3.0,3D printed (FDM PETG),0.06,0.06
+M6-06,M6_RearAxle,Rear driveshaft (J4 tongue),1,v2_RearDiff_Axle.SLDPRT,Default,D-29,PETG,1.8,3D printed (FDM PETG),0.04,0.04
+M6-07,M6_RearAxle,"Rear wheel, left",1,v2_RearLeft_Wheel.SLDPRT,Default,D-37,PETG,83.1,3D printed (FDM PETG),1.64,1.64
+M6-08,M6_RearAxle,"Rear wheel, right",1,v2_RearRight_Wheel.SLDPRT,Default,D-37 (mirror),PETG,87.6,3D printed (FDM PETG),1.72,1.72
+M6-09,M6_RearAxle,"Tyre, TPU",2,Wheel Cover.SLDPRT,Default,D-38,TPU 95A,64.4,3D printed (FDM TPU 95A),1.86,3.73
+M6-10,M6_RearAxle,"Module frame M6, rear axle",1,M6 Structure.SLDPRT,Default,D-44,PETG,67.9,3D printed (FDM PETG),1.34,1.34
+M6-11,M6_RearAxle,"Bearing housing, 8 mm shaft",3,8mm Ball Bearing Housing.SLDPRT,Default,D-45,PETG,8.3,3D printed (FDM PETG),0.16,0.49
+M6-12,M6_RearAxle,"Acrylic cover M6, rear axle",1,M6 Acrylic Cover.SLDPRT,Default,D-48,Acrylic (Medium-high impact),16.0,"Laser cut, 1/16 in clear acrylic, bent (D-48 nest)",2.00,2.00
+M6-13,M6_RearAxle,"608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS)",3,5972K91_Steel Ball Bearing.SLDPRT,5972K91,,Steel,,Purchased (McMaster-Carr / generic),1.20,3.60
+M6-14,M6_RearAxle,Nylon unthreaded spacer for M5 (McMaster 93657A263),4,93657A263_Nylon Unthreaded Spacer.SLDPRT,93657A263,,Nylon,,Purchased (McMaster-Carr),0.48,1.92
+M6-15,M6_RearAxle,"Heat-set insert, M5 × 0.8, brass (McMaster 94459A775)",6,94459A775_Heat-Set Inserts for Plastic.SLDPRT,94459A775,,Brass,,Purchased (McMaster-Carr),0.28,1.68
+M6-16,M6_RearAxle,"SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M)",6,Socket Head Cap Screw AM.SLDPRT,B18.3.1M - 5 x 0.8 x 12 Hex SHCS -- 12SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.18,1.08
+M6-17,M6_RearAxle,"SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M)",4,Socket Head Cap Screw AM M5x0.8x65.SLDPRT,B18.3.1M - 5 x 0.8 x 65 Hex SHCS -- 22SHX,,Steel,,Purchased (Hardware store / McMaster-Carr),0.48,1.92
