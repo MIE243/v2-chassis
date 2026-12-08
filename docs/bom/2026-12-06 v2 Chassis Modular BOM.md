@@ -1,6 +1,6 @@
 # v2 Chassis BOM (Modular assembly)
 
-Generated on 2026-12-06 from `v2 Chassis Modular.SLDASM` (configuration **Default**), read directly from the assembly in SolidWorks 2024 (32.5.0) at commit `27836c2` (branch `covers_merge`). The quantities are the assembly's own component counts. Descriptions, materials and masses come from each part's custom properties and Mass Properties.
+Generated on 2026-12-06 from `v2 Chassis Modular.SLDASM` (configuration **Default**), read directly from the assembly in SolidWorks 2024 (32.5.0) at commit `27836c2` (branch `covers_merge`). Purchased-part prices updated on 2026-12-07 with real McMaster-Carr and Pololu prices. The quantities are the assembly's own component counts. Descriptions, materials and masses come from each part's custom properties and Mass Properties.
 
 - **226 parts** in total (66 distinct line items) across modules M0–M6.
 - **Left out:** construction-only parts with no physical part behind them, namely `Belt1-5` (the Belt/Chain feature's sketch part), `v2_ChainPath`, `v2_TransferCase_Layout` (×2) and `v2_TransferCase_Carrier_Carrier` (reference axes only, zero volume). Sub-assemblies (M1 Structure, v2_Steering, v2_FrontDiff, v2_Chain, …) are flattened into the module that holds them.
@@ -8,31 +8,43 @@ Generated on 2026-12-06 from `v2 Chassis Modular.SLDASM` (configuration **Defaul
 
 ## How costs were estimated
 - **3D-printed parts:** solid CAD volume × **$0.025 / cm³** for PETG (≈ $25/kg filament, ≈ 0.75 g printed per cm³ of solid, +25 % for failures and supports), the same rate as the 11-16 rough BOM. TPU tyres use $0.035 / cm³. The mass column is the solid mass SolidWorks reports from the assigned material.
-- **Purchased parts:** rough Canadian retail prices, bought in the pack size you would actually order. These are estimates, not quotes. The per-module tables show a per-unit share; the [buy list](#consolidated-buy-list) gives the real out-of-pocket cost.
-- **Acrylic covers:** all four nest on one 6 × 12 in sheet of 1/16 in clear acrylic (D-48), so each cover carries a quarter of the sheet cost.
+- **Purchased parts:** real prices for every purchased part: the McMaster-Carr part numbers (checked on mcmaster.com on 2026-12-07) and the Pololu motor (#3230, pololu.com). Both sites price in US dollars, converted at **1.40 CAD per USD**. The screws are modelled with SolidWorks Toolbox parts; the McMaster part numbers bought in their place are in the item names. The per-module tables and the headline total use per-piece prices; the [buy list](#consolidated-buy-list) gives the whole-pack order cost. The CSV has a *Price source* column for every line.
+- **Acrylic covers:** all four nest on one 6 × 12 in sheet of 1/16 in clear cast acrylic (McMaster 8560K178, D-48), so each cover carries a quarter of the sheet cost. Laser cutting and bending (makerspace) are not costed.
+- **Motor:** Pololu #3230 (75:1, 12 V MP, 25D × 54L, no encoder): 100 rpm no-load gives 50 rpm at the wheels in high range (report specs D2/M3: ≤ 60 rpm) and its 8.5 kg·cm (0.83 N·m) stall torque meets the 2.5 N·m input limit (I1). The HP #3206 (130 rpm → 65 rpm wheels) was rejected.
+- **Chain:** the CAD models 40 separate McMaster links, but the chain is bought as 1 ft of #25 chain plus one connecting link. The two chain lines carry that cost, spread over the 40 links.
 
 ## Cost summary
 
+The headline cost is the **cost per vehicle at per-piece prices**: each part is charged only for the pieces the car uses (a pack price divided by the pack quantity, times the quantity used). The cost of actually ordering everything, in whole packs, is given below it and in the [buy list](#consolidated-buy-list).
+
 | Module | Parts | Est. cost (CAD) |
 | --- | --- | --- |
-| M0 Chassis (anchor frame) | 13 | $12.63 |
+| M0 Chassis (anchor frame) | 13 | $13.85 |
 | M0 Stand (display / test stand) | 1 | $9.42 |
-| M1 Front axle + steering | 53 | $24.38 |
-| M2 Motor | 1 | $50.00 |
-| M3 Range box (planetary) | 18 | $7.42 |
-| M4 Front drive (mode clutch + chain) | 70 | $19.58 |
-| M5 Centre diff + lock | 30 | $17.11 |
-| M6 Rear axle | 40 | $22.42 |
-| **Sum of module lines (per-unit shares)** | **226** | **$162.95** |
+| M1 Front axle + steering | 53 | $58.43 |
+| M2 Motor | 1 | $41.93 |
+| M3 Range box (planetary) | 18 | $15.56 |
+| M4 Front drive (mode clutch + chain) | 70 | $54.57 |
+| M5 Centre diff + lock | 30 | $42.57 |
+| M6 Rear axle | 40 | $56.69 |
+| **Total per vehicle** | **226** | **$293.02** |
 
-| Spend | Est. cost (CAD) |
+| Cost per vehicle (per-piece prices) | Est. cost (CAD) |
 | --- | --- |
-| 3D printing: PETG, 2.27 kg solid (1790 cm³) | $44.76 |
-| 3D printing: TPU tyres, 258 g solid (213 cm³) | $7.45 |
-| Purchased parts and stock, in whole packs (buy list below) | $152.00 |
-| **Total** | **$204.21** |
+| 3D printing: PETG, 2.27 kg solid (1790 cm³) | $44.77 |
+| 3D printing: TPU tyres, 258 g solid (213 cm³) | $7.46 |
+| Purchased parts and acrylic, per piece used | $240.79 |
+| **Total per vehicle** | **$293.02** |
 
-That is **about $96 under the $300 target**. The 11-16 rough BOM estimated $308.70, but it counted items that are not in the CAD (see [Not modelled](#not-modelled-yet)). The motor ($50) is the largest single item.
+**$293.02 per vehicle is $6.98 under the $300 target.** The margin is thin: about US$172 of it is priced in US dollars, so each 0.01 change in the exchange rate moves the total by about $1.72 (at 1.42 CAD/USD it would be over). Without the +25 % print allowance it would be $282.57. Swapping the eleven McMaster 608 bearings for generic sealed 608-2RS bearings would add a large margin.
+
+| Order cost (whole packs, buy list) | Est. cost (CAD) |
+| --- | --- |
+| 3D printing (PETG + TPU) | $52.21 |
+| Purchased parts and stock, in whole packs | $281.31 |
+| **Total to order one vehicle** | **$333.52** |
+
+The order cost is $40.50 higher because packs leave pieces over (for example 2 packs of 25 inserts for the 37 needed, a 100-pack of M3 nuts for one nut). It excludes shipping, import duties and tax. The 11-16 rough BOM estimated $308.70, but it counted items that are not in the CAD (see [Not modelled](#not-modelled-yet)).
 
 ## Bill of materials by module
 
@@ -43,8 +55,8 @@ Assembly `Modules/M0_Chassis.SLDASM`, configuration as used by the top level: **
 | ID | Item | Qty | Part file | Dwg | Material | Mass ea. (g) | Source / fabrication | Line cost (CAD) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | M0-01 | Chassis frame M0 (anchor) | 1 | `Full Chassis Structure` | D-39 | PETG | 471.2 | 3D printed (FDM PETG) | $9.27 |
-| M0-02 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 12 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $3.36 |
-| | **Subtotal** | **13** | | | | | | **$12.63** |
+| M0-02 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 12 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $4.58 |
+| | **Subtotal** | **13** | | | | | | **$13.85** |
 
 ### M0 Stand (display / test stand)
 
@@ -81,15 +93,15 @@ Assembly `Modules/M1_FrontAxle.SLDASM`, configuration as used by the top level: 
 | M1-18 | Tyre, TPU | 2 | `Wheel Cover` | D-38 | TPU 95A | 64.4 | 3D printed (FDM TPU 95A) | $3.73 |
 | M1-19 | Module frame M1, front axle | 1 | `M1 Module Frame` | D-40 | PETG | 85.8 | 3D printed (FDM PETG) | $1.69 |
 | M1-20 | Bearing housing, 8 mm shaft | 3 | `8mm Ball Bearing Housing` | D-45 | PETG | 8.3 | 3D printed (FDM PETG) | $0.49 |
-| M1-21 | Acrylic cover M1, front axle | 1 | `M1 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 15.7 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $2.00 |
-| M1-22 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 3 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $3.60 |
-| M1-23 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 4 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $1.92 |
-| M1-24 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 7 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $1.96 |
-| M1-25 | Prevailing-torque (nylon-insert) hex nut M3, steel | 1 | `Prevailing Torque Hex Nut AM` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $0.30 |
-| M1-26 | SHCS M3 × 0.5 × 25, steel (ASME B18.3.1M) | 1 | `Socket Head Cap Screw AM` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $0.30 |
-| M1-27 | SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M) | 5 | `Socket Head Cap Screw AM` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $0.90 |
-| M1-28 | SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M) | 4 | `Socket Head Cap Screw AM M5x0.8x65` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $1.92 |
-| | **Subtotal** | **53** | | | | | | **$24.38** |
+| M1-21 | Acrylic cover M1, front axle | 1 | `M1 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 15.7 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $1.47 |
+| M1-22 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 3 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $25.79 |
+| M1-23 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 4 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $11.37 |
+| M1-24 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 7 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $2.67 |
+| M1-25 | Nylon-insert locknut M3 × 0.5, 18-8 stainless (McMaster 93625A100) | 1 | `Prevailing Torque Hex Nut AM` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $0.10 |
+| M1-26 | SHCS M3 × 0.5 × 25, partially threaded, zinc-flake alloy steel cl. 12.9 (McMaster 91274A111) | 1 | `Socket Head Cap Screw AM` |  | Alloy steel, zinc-flake |  | Purchased (McMaster-Carr) | $0.31 |
+| M1-27 | SHCS M5 × 0.8 × 12, black-oxide 18-8 stainless (McMaster 90348A019) | 5 | `Socket Head Cap Screw AM` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $1.59 |
+| M1-28 | SHCS M5 × 0.8 × 65, partially threaded, 18-8 stainless (McMaster 91292A811) | 4 | `Socket Head Cap Screw AM M5x0.8x65` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $3.63 |
+| | **Subtotal** | **53** | | | | | | **$58.43** |
 
 ### M2 Motor
 
@@ -97,8 +109,8 @@ Assembly `Modules/M2_Motor.SLDASM`, configuration as used by the top level: **De
 
 | ID | Item | Qty | Part file | Dwg | Material | Mass ea. (g) | Source / fabrication | Line cost (CAD) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M2-01 | Pololu 25D metal gearmotor, 75:1, 12 V | 1 | `25d-metal-gearmotor-75-99` |  | Purchased |  | Purchased (Pololu) | $50.00 |
-| | **Subtotal** | **1** | | | | | | **$50.00** |
+| M2-01 | Pololu 25D metal gearmotor, 75:1, 12 V MP (#3230) | 1 | `25d-metal-gearmotor-75-99` |  | Purchased |  | Purchased (Pololu) | $41.93 |
+| | **Subtotal** | **1** | | | | | | **$41.93** |
 
 ### M3 Range box (planetary)
 
@@ -115,10 +127,10 @@ Assembly `Modules/M3_RangeBox.SLDASM`, configuration as used by the top level: *
 | M3-07 | Range shift sleeve, internal 17T | 1 | `v2_RangeSleeve` | D-08 | PETG | 88.1 | 3D printed (FDM PETG) | $1.73 |
 | M3-08 | Module frame M3, range box | 1 | `M3 Structure` | D-41 | PETG | 44.7 | 3D printed (FDM PETG) | $0.88 |
 | M3-09 | Bearing housing, 8 mm shaft | 1 | `8mm Ball Bearing Housing` | D-45 | PETG | 8.3 | 3D printed (FDM PETG) | $0.16 |
-| M3-10 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 1 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $1.20 |
-| M3-11 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 2 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $0.56 |
-| M3-12 | SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M) | 4 | `Socket Head Cap Screw AM` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $0.72 |
-| | **Subtotal** | **18** | | | | | | **$7.42** |
+| M3-10 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 1 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $8.60 |
+| M3-11 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 2 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $0.76 |
+| M3-12 | SHCS M5 × 0.8 × 12, black-oxide 18-8 stainless (McMaster 90348A019) | 4 | `Socket Head Cap Screw AM` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $1.27 |
+| | **Subtotal** | **18** | | | | | | **$15.56** |
 
 ### M4 Front drive (mode clutch + chain)
 
@@ -134,15 +146,15 @@ Assembly `Modules/M4_FrontDrive.SLDASM`, configuration as used by the top level:
 | M4-06 | Mainshaft, 8 mm (J1, J2 slots) | 1 | `v2_M2M4_Shaft` | D-14 | PETG | 2.5 | 3D printed (FDM PETG) | $0.05 |
 | M4-07 | Module frame M4, front drive | 1 | `M4 Structure` | D-42 | PETG | 81.3 | 3D printed (FDM PETG) | $1.60 |
 | M4-08 | Bearing housing, 8 mm shaft | 3 | `8mm Ball Bearing Housing` | D-45 | PETG | 8.3 | 3D printed (FDM PETG) | $0.49 |
-| M4-09 | Acrylic cover M4, front drive | 1 | `M4 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 10.5 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $2.00 |
-| M4-10 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 3 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $3.60 |
-| M4-11 | ANSI #25 roller chain, roller link (McMaster 6261K106) | 20 | `6261K106_Adding Link for ANSI Number 25 Single Strand Roller Chain` |  | Steel |  | Purchased (McMaster-Carr) | $3.00 |
-| M4-12 | ANSI #25 roller chain, pin link (McMaster 6261K108) | 20 | `6261K108_Connecting Link for ANSI Number 25 Single Strand Roller Chain` |  | Steel |  | Purchased (McMaster-Carr) | $3.00 |
-| M4-13 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 2 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $0.96 |
-| M4-14 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 6 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $1.68 |
-| M4-15 | SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M) | 6 | `Socket Head Cap Screw AM` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $1.08 |
-| M4-16 | SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M) | 2 | `Socket Head Cap Screw AM M5x0.8x65` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $0.96 |
-| | **Subtotal** | **70** | | | | | | **$19.58** |
+| M4-09 | Acrylic cover M4, front drive | 1 | `M4 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 10.5 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $1.47 |
+| M4-10 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 3 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $25.79 |
+| M4-11 | ANSI #25 roller chain, roller link (McMaster 6261K106) | 20 | `6261K106_Adding Link for ANSI Number 25 Single Strand Roller Chain` |  | Steel |  | Purchased (McMaster-Carr) | $6.17 |
+| M4-12 | ANSI #25 roller chain, pin link (McMaster 6261K108) | 20 | `6261K108_Connecting Link for ANSI Number 25 Single Strand Roller Chain` |  | Steel |  | Purchased (McMaster-Carr) | $6.17 |
+| M4-13 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 2 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $5.68 |
+| M4-14 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 6 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $2.29 |
+| M4-15 | SHCS M5 × 0.8 × 12, black-oxide 18-8 stainless (McMaster 90348A019) | 6 | `Socket Head Cap Screw AM` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $1.90 |
+| M4-16 | SHCS M5 × 0.8 × 65, partially threaded, 18-8 stainless (McMaster 91292A811) | 2 | `Socket Head Cap Screw AM M5x0.8x65` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $1.81 |
+| | **Subtotal** | **70** | | | | | | **$54.57** |
 
 ### M5 Centre diff + lock
 
@@ -161,14 +173,14 @@ Assembly `Modules/M5_CentreDiff.SLDASM`, configuration as used by the top level:
 | M5-09 | Module frame M5, centre diff | 1 | `M5 Structure` | D-43 | PETG | 49.0 | 3D printed (FDM PETG) | $0.96 |
 | M5-10 | Bearing housing, 8 mm shaft | 1 | `8mm Ball Bearing Housing` | D-45 | PETG | 8.3 | 3D printed (FDM PETG) | $0.16 |
 | M5-11 | Bearing housing, 15 mm | 1 | `15mm Ball Bearing Housing` | D-46 | PETG | 14.3 | 3D printed (FDM PETG) | $0.28 |
-| M5-12 | Acrylic cover M5, centre diff | 1 | `M5 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 15.3 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $2.00 |
-| M5-13 | 6202 ball bearing, 15 × 35 × 11 (McMaster 5972K314) | 1 | `5972K314_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $5.00 |
-| M5-14 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 1 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $1.20 |
-| M5-15 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 4 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $1.92 |
-| M5-16 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 4 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $1.12 |
-| M5-17 | SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M) | 2 | `Socket Head Cap Screw AM` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $0.36 |
-| M5-18 | SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M) | 4 | `Socket Head Cap Screw AM M5x0.8x65` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $1.92 |
-| | **Subtotal** | **30** | | | | | | **$17.11** |
+| M5-12 | Acrylic cover M5, centre diff | 1 | `M5 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 15.3 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $1.47 |
+| M5-13 | 6202 ball bearing, 15 × 35 × 11 (McMaster 5972K314) | 1 | `5972K314_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $11.76 |
+| M5-14 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 1 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $8.60 |
+| M5-15 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 4 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $11.37 |
+| M5-16 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 4 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $1.53 |
+| M5-17 | SHCS M5 × 0.8 × 12, black-oxide 18-8 stainless (McMaster 90348A019) | 2 | `Socket Head Cap Screw AM` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $0.63 |
+| M5-18 | SHCS M5 × 0.8 × 65, partially threaded, 18-8 stainless (McMaster 91292A811) | 4 | `Socket Head Cap Screw AM M5x0.8x65` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $3.63 |
+| | **Subtotal** | **30** | | | | | | **$42.57** |
 
 ### M6 Rear axle
 
@@ -187,33 +199,35 @@ Assembly `Modules/M6_RearAxle.SLDASM`, configuration as used by the top level: *
 | M6-09 | Tyre, TPU | 2 | `Wheel Cover` | D-38 | TPU 95A | 64.4 | 3D printed (FDM TPU 95A) | $3.73 |
 | M6-10 | Module frame M6, rear axle | 1 | `M6 Structure` | D-44 | PETG | 67.9 | 3D printed (FDM PETG) | $1.34 |
 | M6-11 | Bearing housing, 8 mm shaft | 3 | `8mm Ball Bearing Housing` | D-45 | PETG | 8.3 | 3D printed (FDM PETG) | $0.49 |
-| M6-12 | Acrylic cover M6, rear axle | 1 | `M6 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 16.0 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $2.00 |
-| M6-13 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 3 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $3.60 |
-| M6-14 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 4 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $1.92 |
-| M6-15 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 6 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $1.68 |
-| M6-16 | SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M) | 6 | `Socket Head Cap Screw AM` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $1.08 |
-| M6-17 | SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M) | 4 | `Socket Head Cap Screw AM M5x0.8x65` |  | Steel |  | Purchased (Hardware store / McMaster-Carr) | $1.92 |
-| | **Subtotal** | **40** | | | | | | **$22.42** |
+| M6-12 | Acrylic cover M6, rear axle | 1 | `M6 Acrylic Cover` | D-48 | Acrylic (Medium-high impact) | 16.0 | Laser cut, 1/16 in clear acrylic, bent (D-48 nest) | $1.47 |
+| M6-13 | 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 3 | `5972K91_Steel Ball Bearing` |  | Steel |  | Purchased (McMaster-Carr / generic) | $25.79 |
+| M6-14 | Nylon unthreaded spacer for M5 (McMaster 93657A263) | 4 | `93657A263_Nylon Unthreaded Spacer` |  | Nylon |  | Purchased (McMaster-Carr) | $11.37 |
+| M6-15 | Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 6 | `94459A775_Heat-Set Inserts for Plastic` |  | Brass |  | Purchased (McMaster-Carr) | $2.29 |
+| M6-16 | SHCS M5 × 0.8 × 12, black-oxide 18-8 stainless (McMaster 90348A019) | 6 | `Socket Head Cap Screw AM` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $1.90 |
+| M6-17 | SHCS M5 × 0.8 × 65, partially threaded, 18-8 stainless (McMaster 91292A811) | 4 | `Socket Head Cap Screw AM M5x0.8x65` |  | 18-8 stainless |  | Purchased (McMaster-Carr) | $3.63 |
+| | **Subtotal** | **40** | | | | | | **$56.69** |
 
 ## Consolidated buy list
 
-| Item | Qty needed | Buy | Vendor | Est. cost (CAD) |
-| --- | --- | --- | --- | --- |
-| Pololu 25D metal gearmotor, 75:1, 12 V | 1 | 1 × 1 motor | Pololu | $50.00 |
-| Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 37 | 1 × 50-pack | McMaster-Carr | $14.00 |
-| SHCS M3 × 0.5 × 25, steel (ASME B18.3.1M) | 1 | 1 × 10-pack | Hardware store / McMaster-Carr | $3.00 |
-| SHCS M5 × 0.8 × 12, steel (ASME B18.3.1M) | 23 | 1 × 50-pack | Hardware store / McMaster-Carr | $9.00 |
-| Nylon unthreaded spacer for M5 (McMaster 93657A263) | 14 | 1 × 25-pack | McMaster-Carr | $12.00 |
-| SHCS M5 × 0.8 × 65, steel (ASME B18.3.1M) | 14 | 1 × 25-pack | Hardware store / McMaster-Carr | $12.00 |
-| 608 ball bearing, 8 × 22 × 7 (McMaster 5972K91 or generic 608-2RS) | 11 | 2 × 10-pack 608-2RS | McMaster-Carr / generic | $24.00 |
-| Prevailing-torque (nylon-insert) hex nut M3, steel | 1 | 1 × 10-pack | Hardware store / McMaster-Carr | $3.00 |
-| 6202 ball bearing, 15 × 35 × 11 (McMaster 5972K314) | 1 | 1 × single 6202-2RS | McMaster-Carr / generic | $5.00 |
-| ANSI #25 roller chain, 40 pitches (≈ 254 mm) + master link | 40 | 1 ft (48 pitches) + master link | McMaster-Carr / generic | $12.00 |
-| Clear acrylic sheet, 1/16 in, 6 × 12 in (all four covers, D-48 nest) | 4 | 1 sheet | Makerspace / plastics supplier | $8.00 |
-| **Total purchased** | | | | **$152.00** |
+| Item | Qty needed | Buy | Vendor | Price (USD) | Est. cost (CAD) |
+| --- | --- | --- | --- | --- | --- |
+| Pololu 25D metal gearmotor, 75:1, 12 V MP (#3230) | 1 | 1 motor | Pololu | US$29.95 | $41.93 |
+| Heat-set insert, M5 × 0.8, brass (McMaster 94459A775) | 37 | 2 × pack of 25 (US$6.82 each) | McMaster-Carr | US$13.64 | $19.10 |
+| Nylon unthreaded spacer, M5, 8 mm OD × 51 mm (McMaster 93657A263) | 14 | 14 × US$2.03 (10+ price) | McMaster-Carr | US$28.42 | $39.79 |
+| 608 ball bearing, open, 8 × 22 × 7 (McMaster 5972K91) | 11 | 11 × US$6.14 | McMaster-Carr | US$67.54 | $94.56 |
+| 6202 ball bearing, open, 15 × 35 × 11 (McMaster 5972K314) | 1 | 1 × US$8.40 | McMaster-Carr | US$8.40 | $11.76 |
+| ANSI #25 roller chain (McMaster 6261K171) + connecting link (6261K108) | 40 pitches | 1 ft (48 pitches) US$6.33 + 1 link US$2.48 | McMaster-Carr | US$8.81 | $12.33 |
+| Clear cast acrylic sheet, 6 × 12 × 1/16 in (McMaster 8560K178), all four covers | 1 | 1 sheet | McMaster-Carr | US$4.20 | $5.88 |
+| SHCS M5 × 0.8 × 12, black-oxide 18-8 stainless (McMaster 90348A019) | 23 | 1 × pack of 50 | McMaster-Carr | US$11.33 | $15.86 |
+| SHCS M5 × 0.8 × 65, partially threaded, 18-8 stainless (McMaster 91292A811) | 14 | 1 × pack of 25 | McMaster-Carr | US$16.20 | $22.68 |
+| SHCS M3 × 0.5 × 25, zinc-flake alloy steel cl. 12.9 (McMaster 91274A111) | 1 | 1 × pack of 25 | McMaster-Carr | US$5.50 | $7.70 |
+| Nylon-insert locknut M3 × 0.5, 18-8 stainless (McMaster 93625A100) | 1 | 1 × pack of 100 | McMaster-Carr | US$6.94 | $9.72 |
+| **Total purchased** | | | | **US$200.93** | **$281.31** |
 
 Notes:
-- The chain is modelled as 40 individual McMaster links (20 × 6261K106, 20 × 6261K108), but it is bought as a length of #25 chain plus one master link.
+- Prices checked on 2026-12-07; USD converted at 1.40 CAD/USD. Shipping, import duties and tax are not included.
+- The McMaster 608 and 6202 bearings are open (unshielded). Generic 608-2RS sealed bearings sell in 10-packs for much less than McMaster, if the team will buy outside McMaster.
+- The M5 × 65 and M3 × 25 screws are partially threaded; the M5 thread only has to reach the heat-set insert, and the M3 is the steering pivot, where the plain shank is the bearing surface.
 - Each M5 heat-set insert takes one M5 screw: 37 inserts = 23 × M5×12 + 14 × M5×65.
 
 ## Not modelled yet
